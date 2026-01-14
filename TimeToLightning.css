@@ -1,0 +1,142 @@
+body {
+	background-color: skyblue;
+	overflow: hidden;
+}
+
+#result {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 5vh;
+	background-image: linear-gradient(to left, gray, skyblue);
+
+	width: 80%;
+	height: 10vh;
+	margin: 2vh auto;
+	position: relative;
+}
+#result::after {
+	display: flex;
+	content: '';
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border-radius: 1vh;
+	z-index: -1;
+	background-image: conic-gradient(from var(--angle), gray, blue, gray, blue, gray);
+	padding: .6vh;
+}
+#result:hover::after {
+	animation: 3s spin linear infinite;
+}
+
+
+#inputTime {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	font-size: 3vh;
+	width: 67%;
+	height: 70%;
+	margin: 2vh auto;
+	background-image: linear-gradient(to left, darkgray, powderblue);
+	border-radius: 1vh;
+	position: relative;
+	isolation: isolate;
+}
+
+#inputTime::after { background: red !important;
+	z-index: 9999; pointer-events: none;
+ }
+/*#inputTime::after {
+	--angle: 0deg;
+	display: flex;
+	content: '';
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 1vh;
+	z-index: 2;
+	background-image: conic-gradient(from var(--angle), gray, blue, gray, blue, gray);
+	padding: 2vh;
+}
+#inputTime:hover::after {
+  animation: spin 3s linear infinite;
+}*/
+
+
+#calculate {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 2.5vh;
+	width: 26%;
+	height: 80%;
+	margin: 2vh auto;
+	background-image: linear-gradient(to left, darkgray, powderblue, darkgray);
+	background-size: 200% 100%;
+  	background-position: 0 0;
+ 	transition: background-position 0.5s ease;
+ 	border-radius: 1vh;
+ 	position: relative;
+}
+
+
+@property --angle {
+	syntax: "<angle>";
+	initial-value: 0deg;
+	inherits: false;
+}
+
+#calculate::after {
+	display: flex;
+	content: '';
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	border-radius: 1vh;
+	z-index: -1;
+	background-image: conic-gradient(from var(--angle), gray, blue, gray, blue, gray);
+	padding: .6vh;
+}
+
+#calculate:hover::after {
+	animation: 3s spin linear infinite;
+}
+
+
+@keyframes spin{
+	from {
+		--angle: 0deg;
+	}
+
+	to {
+		--angle: 360deg;
+	}
+}
+
+
+#calculate:hover {
+	background-position: 100% 0;
+}
+
+@keyframes graidentAnimiationButton {
+	from {
+    	background-position: 0% 0;
+ 	 }
+  	to {
+   		background-position: 100% 0;
+ 	 }
+}
+
+
+#inputs {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 80%;
+	height: 10vh;
+	margin: 0 auto;
+}
